@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Signal Isles · Yiping Deng</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--acid:#d5fa86;--muted:#a9c9bf;--line:#ffffff24;--ink:#f3f8e9}
+body{margin:0;background:#071e21;color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+body:before{content:'';position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at 70% 50%,#1d5354,transparent 58%),radial-gradient(#9ccfbb30 1px,transparent 1px) 0 0/27px 27px;z-index:-1}
+header,main,footer{width:min(94%,1460px);margin:auto}
+header,footer,nav,.row{display:flex;align-items:center;gap:22px}
+header,footer{justify-content:space-between;padding:20px 0}
+header{border-bottom:1px solid var(--line)}
+footer{border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
+a,button{color:inherit;font:inherit;cursor:pointer;text-decoration:none}
+button{background:none;border:none;padding:0}
+a:hover,button:hover{color:var(--acid)}
+:focus-visible{outline:3px solid #ffc879;outline-offset:4px}
+.brand{font-size:21px;font-weight:750;letter-spacing:-1px}
+.brand b{color:var(--acid);letter-spacing:1px;margin-right:10px}
+nav{font-size:14px}
+.pill{display:inline-flex;justify-content:center;align-items:center;padding:10px 18px;border:1px solid #d5fa8677;border-radius:28px;color:var(--acid);min-height:44px}
+.pill:hover{background:#d5fa8620}
+main{display:grid;grid-template-columns:31% 69%;align-items:center;min-height:calc(100svh - 160px)}
+aside{padding:42px 0 40px 5%}
+small,.counter{font:600 12px/1.4 ui-monospace,monospace;text-transform:uppercase;letter-spacing:1.6px;color:var(--acid)}
+h1{font-size:clamp(54px,6.6vw,104px);line-height:.96;letter-spacing:-.075em;margin:20px 0}
+em{display:block;color:var(--acid);font-family:Georgia,serif;font-weight:400;letter-spacing:-.07em}
+p{color:var(--muted);max-width:37ch;line-height:1.65}
+.row{margin-top:24px;gap:10px;flex-wrap:wrap}
+.counter{margin-top:28px;display:flex;align-items:center;gap:10px}
+meter{width:110px;height:12px;accent-color:var(--acid)}
+#stage{aspect-ratio:900/720;position:relative;width:100%;isolation:isolate}
+canvas{display:block;width:100%;height:100%;position:absolute;inset:0;pointer-events:none}
+#stage button{position:absolute;transform:translate(-50%,-50%);white-space:nowrap;touch-action:manipulation}
+.station{padding:7px 13px;background:#08282ced;border:1px solid #ffffff44;border-radius:24px;font-size:clamp(12px,1vw,16px);font-weight:600;box-shadow:0 6px 12px #00131255}
+.station:before{content:'○';color:#ffcb84;margin-right:7px}
+.station.on{background:var(--acid);color:#08282c}
+.station.on:before{content:'✓';color:inherit}
+.station:hover{border-color:var(--acid)}
+.relay{width:19%;height:16%;border-radius:50%;display:grid;place-items:center}
+.relay span{font:22px/1 system-ui;display:grid;place-items:center;color:#fff4d8;background:#143836;border:1px solid #f3d09e99;width:34px;height:34px;border-radius:50%;transition:transform .2s}
+.relay:hover span,.relay:focus-visible span{background:#ffe0a6;color:#102624;transform:scale(1.15)}
+dialog{background:#103638;color:var(--ink);border:1px solid #719b8b;border-radius:24px;width:min(92%,480px);padding:32px;box-shadow:0 24px 120px #0008}
+dialog::backdrop{background:#00191ac9;backdrop-filter:blur(5px)}
+dialog h2{font-size:32px;line-height:1.1;letter-spacing:-1px}
+dialog p{max-width:none}
+dialog a{display:block;color:var(--acid);padding:12px 0;border-top:1px solid var(--line)}
+#close{float:right;font-size:25px;line-height:1}
+#hint{font-size:14px;color:#ffd69c;margin:12px 0 0}
+#help{color:var(--acid);padding:10px}
+#finish{background:var(--acid);color:#12362c}
+[hidden]{display:none!important}
+@media(max-width:850px){
+ main{display:flex;flex-direction:column;justify-content:center;min-height:0}
+ aside{width:100%;padding:24px 3% 0}
+ h1{font-size:clamp(42px,10vw,65px);margin:10px 0}
+ em{display:inline}
+ p{max-width:none;font-size:15px;margin:10px 0}
+ .counter,.row{margin-top:12px}
+ #stage{max-width:660px}
+ header,footer{gap:10px;padding:14px 0}
+ footer{flex-wrap:wrap}
+ nav{gap:12px;font-size:13px}
+ .brand{font-size:17px}
+ .brand b{display:none}
+ .pill{padding:8px 12px}
+ .station{padding:6px 9px;font-size:12px}
+ .relay span{width:26px;height:26px;font-size:18px}
+}
+@media(max-width:540px){
+ #stage{aspect-ratio:900/880}
+ .station{min-height:36px}
+ .relay{height:17%}
+ .counter{font-size:11px}
+ nav a:first-child{display:none}
+ footer{font-size:12px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<header>
+ <a class="brand" href="https://loudcoder.com/"><b>▮▏▮</b>Yiping Deng</a>
+ <nav><a href="https://loudcoder.com/">Portfolio</a><a href="https://loudcoder.com/downloads/Yiping_Deng_Resume.pdf">CV</a><a class="pill" href="mailto:yiping.deng.98@gmail.com">Contact</a></nav>
+</header>
+<main>
+ <aside>
+  <small>Tech Lead II · AI Data · HubSpot</small>
+  <h1>Signal <em>Isles</em></h1>
+  <p>I build AI infrastructure and lead engineering teams. Here, you run the network.</p>
+  <p id="mission">Rotate the four bends <strong>↻</strong> to power every island from the central chip. Select an island’s name to explore my work.</p>
+  <div class="counter" role="status"><meter min="0" max="4" value="0" aria-label="Islands powered"></meter><span id="score"></span></div>
+  <div class="row"><button id="restart" class="pill">Reset</button><button id="help">Show hint</button><button id="finish" class="pill" hidden>Meet Yiping</button></div>
+  <p id="hint" aria-live="polite"></p>
+ </aside>
+ <div id="stage" role="group" aria-label="Signal Isles puzzle">
+  <canvas aria-hidden="true"></canvas>
+ </div>
+</main>
+<footer><span>Dublin, Ireland · Loudcoder</span><a href="https://loudcoder.com/">Explore the full portfolio</a><a href="https://github.com/DengYiping">GitHub</a></footer>
+<dialog aria-labelledby="title"><button id="close" aria-label="Close">×</button><small id="tag"></small><h2 id="title"></h2><p id="story"></p><div id="links"></div></dialog>
+<script>
+const $=s=>document.querySelector(s), stage=$('#stage'), canvas=$('canvas'), ctx=canvas.getContext('2d');
+const site='https://loudcoder.com/', github='https://github.com/DengYiping/';
+const stories=[
+ ['AI systems','7 billion vectors','At HubSpot, I scaled vector search across more than 200 indices for semantic search and retrieval-augmented generation. I also built pipelines that ingest 2 TB of AI inference and feedback data every day.',[['Explore my infrastructure work',site+'#work']]],
+ ['Projects','Inside my GPU lab','I built Learning CUDA to explore how GPUs run code in parallel. The notebook walks through matrix multiplication kernels, Triton exercises and custom PyTorch extensions.',[['Open Learning CUDA',github+'learning-cuda'],['Browse more projects',site+'#projects']]],
+ ['Leadership','From intern to tech lead','I started as an AI infrastructure intern at HubSpot. I grew my team to six people and helped establish two more teams focused on JupyterHub and vector databases.',[['Read my CV',site+'downloads/Yiping_Deng_Resume.pdf'],['Connect on LinkedIn','https://www.linkedin.com/in/yipingdeng/']]],
+ ['Research','Can a machine solve every equation?','My co-authors and I worked on formalizing the proof of the DPRM theorem in Isabelle. In my engineering notebook, I trace the path from computation to polynomial equations and Hilbert’s tenth problem.',[['Read the essay',site+'blog/hilberts-tenth-from-machines-to-rationals/'],['Explore the notebook',site+'blog/']]],
+ ['Network online','I’m Yiping Deng.','In the real network, I introduced automatic Spark job tuning that cut support load by 80%. If you’re building an AI platform or growing an infrastructure team, I’d love to hear what you’re working on.',[['Email me','mailto:yiping.deng.98@gmail.com'],['See my work',site]]]
+];
+function openStory(i){
+ const [tag,title,text,links]=stories[i];
+ $('#tag').textContent=tag; $('#title').textContent=title; $('#story').textContent=text;
+ $('#links').replaceChildren(...links.map(([label,url])=>{
+   const a=document.createElement('a'); a.href=url; a.textContent=label+''; return a;
+ }));
+ $('dialog').showModal();
+}
+$('#close').onclick=()=>$('dialog').close();
+$('#finish').onclick=()=>openStory(4);
+const islands=[[0,-2],[2,0],[0,2],[-2,0]], bends=[[1,-1],[1,1],[-1,1],[-1,-1]];
+const corners=['upper right','lower right','lower left','upper left'];
+const initial=[2,1,3,2], states=[...initial], buttons=[], labels=[];
+let lit=[],moves=0,bonus=0,H=720,scale=1,frame;
+const quiet=matchMedia('(prefers-reduced-motion: reduce)');
+// Each bend has two inward-facing orientations, leading to adjacent islands.
+function target(i){return states[i]===0 ? i : states[i]===3 ? (i+1)%4 : -1}
+function update(){
+ lit=islands.map((_,j)=>states.some((_,i)=>target(i)===j));
+ const n=lit.filter(Boolean).length;
+ $('meter').value=n;
+ $('#score').textContent=n+'/4 online · '+moves+(moves===1?' move':' moves');
+ labels.forEach((b,i)=>{
+   b.classList.toggle('on',lit[i]);
+   b.setAttribute('aria-label',stories[i][0]+(lit[i]?' online':' offline')+', open story');
+   buttons[i].setAttribute('aria-label','Rotate '+corners[i]+' bend clockwise. '+(target(i)<0?'Disconnected':'Powers '+stories[target(i)][0]));
+ });
+ $('#mission').textContent=n===4?'Network online! You connected all four islands. Open their stories or try to beat your move count.':'Rotate the four bends ↻ to power every island from the central chip. Select an island’s name to explore my work.';
+ $('#help').hidden=n===4;$('#finish').hidden=n!==4;$('#hint').textContent='';
+ if(n===4) bonus=performance.now();
+ wake();
+}
+for(let i=0;i<4;i++){
+ const b=document.createElement('button');b.className='relay';b.innerHTML='<span aria-hidden="true">↻</span>';
+ b.onclick=()=>{states[i]=(states[i]+1)%4;moves++;update()};
+ stage.append(b);buttons.push(b);
+ const a=document.createElement('button');a.className='station';a.textContent=stories[i][0];a.onclick=()=>openStory(i);
+ stage.append(a);labels.push(a);
+}
+$('#restart').onclick=()=>{states.splice(0,4,...initial);moves=0;bonus=0;update()};
+$('#help').onclick=()=>{
+ const goals=[0,3].map(g=>states.map(s=>(g-s+4)%4)).sort((a,b)=>a.reduce((x,y)=>x+y)-b.reduce((x,y)=>x+y));
+ const i=goals[0].findIndex(x=>x); const count=goals[0][i];
+ $('#hint').textContent='Turn the '+corners[i]+' bend '+count+(count===1?' time.':' times.');
+};
+const lime='#dbff85', gold='#ffc376', ice='#b9e8e1', teal='#50c2ae';
+let dx,dy,mid,hoverX=0,hoverY=0;
+function point(x,z,y=0){return [450+x*dx+hoverX*y/14,mid+z*dy-y+hoverY*y/18]}
+function poly(points,color,edge){
+ ctx.beginPath();for(const p of points)ctx.lineTo(...p);ctx.closePath();ctx.fillStyle=color;ctx.fill();
+ if(edge){ctx.strokeStyle=edge;ctx.lineWidth=1.3;ctx.stroke()}
+}
+function line(points,color,width=2){
+ ctx.beginPath();for(const p of points)ctx.lineTo(...p);ctx.strokeStyle=color;ctx.lineWidth=width;ctx.stroke();
+}
+function dot(p,r,color){ctx.fillStyle=color;ctx.beginPath();ctx.arc(...p,r,0,Math.PI*2);ctx.fill()}
+function shade(c,f){return 'rgb('+[1,3,5].map(i=>Math.round(parseInt(c.slice(i,i+2),16)*f)).join(',')+')'}
+// Orthographic world coordinates. Local u and v follow the two edges of the island.
+function local(x,z,u,v,h){return point(x+(u-v)/dx,z+(u+v)/dx,h)}
+function box(x,z,u,v,h,w,d,height,color){
+ const face=t=>[[-w,-d],[w,-d],[w,d],[-w,d]].map(([i,j])=>local(x,z,u+i,v+j,t));
+ const top=face(h+height),bottom=face(h);
+ for(const i of [1,2])poly([bottom[i],bottom[i+1],top[i+1],top[i]],shade(color,i===1?.49:.72),'#082e3055');
+ poly(top,color,'#efffe525');
+}
+function glow(p,r,color){
+ const g=ctx.createRadialGradient(...p,0,...p,r);g.addColorStop(0,color+'80');g.addColorStop(1,color+'00');
+ ctx.fillStyle=g;ctx.fillRect(p[0]-r,p[1]-r,r*2,r*2);
+}
+function base(x,z,active,size){
+ const b=(...args)=>box(x,z,...args);
+ b(0,0,-52,size*.68,size*.68,18,'#154b53');
+ b(0,0,-36,size*.91,size*.91,15,'#246064');
+ b(0,0,-24,size,size,7,active?lime:'#55968a');
+ b(0,0,-17,size,size,17,active?'#317c6c':'#25595a');
+ for(let i=0;i<4;i++)dot(local(x,z,-size+12+i*9,size,-9),2.1,active?lime:ice);
+}
+function island(i,time){
+ const [x,z]=islands[i], b=(...args)=>box(x,z,...args), p=(...args)=>local(x,z,...args), color=lit[i]?lime:[ice,gold,'#e6b6ff','#8ebcff'][i];
+ base(x,z,lit[i],62);
+ // Detail each destination with a different skyline.
+ if(i===0){
+   for(const [u,v,n] of [[-25,-19,5],[19,-20,3],[4,23,2]]){
+    for(let k=0;k<n;k++){
+     b(u,v,k*14,17,15,12,k===n-1?color:'#39787c');
+     line([p(u-11,v+15,k*14+6),p(u+2,v+15,k*14+6)],color,2);
+     dot(p(u+10,v+15,k*14+6),1.9,lime);
+    }
+   }
+ }else if(i===1){
+   for(let j=0;j<3;j++)b(0,0,j*11,37-j*6,37-j*6,10,j===2?color:'#369889');
+   for(let k=0;k<8;k++){
+    const t=k*Math.PI/4+time/1500;
+    b(22*Math.cos(t),22*Math.sin(t),44+7*Math.sin(t*2),5,5,11,color);
+   }
+   b(0,0,54,10,10,18,ice);
+ }else if(i===2){
+   for(const [u,v,h] of [[-27,0,28],[0,-18,58],[27,6,40]]){
+    b(u,v,0,13,13,h,'#539b94');b(u,v,h,15,15,6,color);
+    b(u,v,h+8,7,7,13,color);
+    for(let j=9;j<h;j+=11)line([p(u-8,v+13,j),p(u+7,v+13,j)],ice,2);
+   }
+ }else{
+   for(let k=0;k<3;k++){
+    const w=34-k*3;
+    b(0,0,k*16,w,25,4,color);b(0,0,k*16+4,w-2,23,9,'#e4f0d7');b(0,0,k*16+13,w,25,3,color);
+   }
+   for(let i=0;i<3;i++){
+    const t=time/1400+i*2.094;dot(p(Math.cos(t)*21,Math.sin(t)*21,70),5,[gold,ice,lime][i]);
+   }
+ }
+ if(lit[i])glow(p(0,0,38),86,lime);
+}
+function core(time){
+ base(0,0,true,63);
+ for(let i=-3;i<=3;i++)for(const j of [-1,1]){
+  box(0,0,i*10,j*42,1,2,6,4,gold);
+  box(0,0,j*42,i*10,1,6,2,4,gold);
+ }
+ box(0,0,0,0,0,36,36,19,'#153f44');
+ const h=26+Math.sin(time/460)*4;
+ box(0,0,0,0,h,30,30,10,lime);
+ for(let i=-2;i<=2;i++){const m=15-5*Math.abs(i);line([local(0,0,i*9,-m,h+37),local(0,0,i*9,m,h+37)],'#174c3d',5)}
+ glow(point(0,0,h+37),68,lime);
+}
+function relay(i){
+ const [x,z]=bends[i],active=target(i)>=0;
+ base(x,z,active,55);
+ const dirs=[[-1,1],[-1,-1],[1,-1],[1,1]];
+ const ends=[0,1].map(j=>{
+  const [a,b]=dirs[(i+j+states[i])%4];return point(x+.34*a,z+.34*b,2);
+ });
+ const arc=[ends[0],point(x,z,2),ends[1]];
+ line(arc,'#0c353b',28);line(arc,active?lime:gold,16);
+ for(const p of ends)dot(p,5,'#fff9da');
+}
+function draw(time){
+ ctx.setTransform(scale,0,0,scale,0,0);ctx.clearRect(0,0,900,H);
+ ctx.lineCap=ctx.lineJoin='round';
+ if(quiet.matches)time=0;
+ glow(point(0,0),360,'#338878');
+ for(let k=0;k<55;k++){
+  const p=[(k*433)%900,(k*173)%H+Math.sin(time/920+k)*5];
+  dot(p,1+k%3,'#cfffff40');
+ }
+ island(0,time);relay(3);relay(0);island(3,time);core(time);island(1,time);relay(2);relay(1);island(2,time);
+ // Expose the cable ends above the beveled island edges.
+ for(let i=0;i<4;i++){
+  const [x,z]=bends[i];
+  for(const j of [i,(i+1)%4,-1]){
+   const [u,v]=j<0?[0,0]:islands[j];
+   const port=t=>point(x+(u-x)*t,z+(v-z)*t,2);
+   const active=j<0 || target(i)===j;
+   const ends=[port(.345),port(.64)];
+   line(ends,'#0b2b31',15);
+   line(ends,active?lime:'#749395',active?8:4);
+   dot(ends[1],6,active?lime:'#749395');
+   if(active){
+    const t=(time/950+i*.25)%1;
+    const pulse=port(.35+.28*(j<0?1-t:t));
+    glow(pulse,16,lime);dot(pulse,4,'#fff');
+   }
+  }
+ }
+ if(bonus&&time-bonus<2200&&time>0){
+  const t=(time-bonus)/2200;
+  for(let i=0;i<90;i++)dot([450+Math.sin(i*37)*t*550,mid-(210+i%17*42)*t+480*t*t],3,[lime,ice,gold][i%3]);
+ }
+ frame=null;
+ if(!quiet.matches&&time<stopAt)frame=requestAnimationFrame(draw);
+}
+let stopAt=0;
+function wake(){
+ stopAt=performance.now()+4000;
+ if(!frame)frame=requestAnimationFrame(draw);
+}
+function resize(){
+ const w=stage.clientWidth;
+ H=900*stage.clientHeight/w;dx=154;dy=(H-300)/4;mid=H/2-2;
+ scale=Math.min(devicePixelRatio,2)*w/900;
+ canvas.width=Math.round(900*scale);canvas.height=Math.round(H*scale);
+ function place(button,[x,y]){
+  button.style.left=100*x/900+'%';button.style.top=100*y/H+'%';
+ }
+ buttons.forEach((b,i)=>place(b,point(...bends[i])));
+ labels.forEach((b,i)=>place(b,point(...islands[i],i===0?-95:i===2?-97:-91)));
+ wake();
+}
+stage.onpointermove=e=>{
+ if(quiet.matches||e.pointerType==='touch')return;
+ const r=stage.getBoundingClientRect();
+ hoverX=2*(e.clientX-r.left)/r.width-1;hoverY=2*(e.clientY-r.top)/r.height-1;wake();
+};
+quiet.onchange=()=>{hoverX=hoverY=0;wake()};
+new ResizeObserver(resize).observe(stage);
+resize();update();
+</script>
+</html>

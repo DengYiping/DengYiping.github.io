@@ -640,3 +640,6 @@ body {isolation:isolate;overflow-x:clip}
 }
 .focus-card-top button {position:absolute;inset:0;background:transparent;border:0;transform:translateZ(25px)}
 .focus-card-top::after {pointer-events:none}
+
+.game-link {display:flex;align-items:center;justify-content:center;gap:12px;color:var(--accent);border-top:1px solid #ffffff36;margin-top:16px;padding:14px 0 2px;font-weight:600;min-height:44px}
+.game-link:hover,.game-link:focus-visible {color:white;text-decoration:underline;text-underline-offset:4px}

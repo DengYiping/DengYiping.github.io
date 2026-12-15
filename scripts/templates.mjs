@@ -107,6 +107,7 @@ function systemMap() {
       <span>Drag to rotate</span>
       <button type="button" data-spacing>Expand layers</button>
     </div>
+    <a class="game-link" href="/game/">Play Signal Isles ${icon("right")}</a>
     <script defer src="/assets/stack.js"></script>
   </div>`;
 }
