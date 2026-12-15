@@ -21,6 +21,7 @@
   <link rel="alternate" type="application/rss+xml" title="Loudcoder writing" href="/feed.xml">
   <link rel="stylesheet" href="/assets/site.css">
   <script src="/assets/site.js" defer></script>
+  <script type="module" src="/assets/depth.js"></script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Learn Computer Science from Scratch -- Recursive Function Revisted","datePublished":"2018-08-05T21:13","author":{"@type":"Person","name":"Yiping Deng","url":"https://loudcoder.com"},"mainEntityOfPage":"https://loudcoder.com/blog/recursive-functions-revisited/"}</script>
 </head>
 <body>
@@ -28,11 +29,13 @@
   <header class="site-header">
     <div class="container header-inner">
       <a class="brand" href="/" aria-label="Loudcoder home"><svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M3 11v6M8.5 6v16M14 2v24M19.5 8v12M25 11v6"/></svg><span>loudcoder<span class="brand-dot">.</span></span></a>
+      <button class="motion-switch" type="button" aria-label="3D motion" aria-pressed="true" hidden><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 2 22 7v10l-10 5-10-5V7ZM2 7l10 5 10-5M12 12v10"/></svg><span>3D on</span></button>
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open navigation"><svg class="icon " width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 17h16"/></svg></button>
       <nav class="site-nav" id="site-nav" aria-label="Main navigation">
         <a href="/#work">Work</a>
         <a href="/#about">About</a>
         <a href="/blog/" aria-current="page">Writing</a>
+        <a href="/#contact">Contact</a>
         <a class="nav-cv" href="/downloads/Yiping_Deng_Resume.pdf" download="Yiping_Deng_Resume.pdf">Download CV <svg class="icon " width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg></a>
       </nav>
     </div>
@@ -100,7 +103,7 @@ Last time, I gave a example of recursive function in my blog -- Fibonacci functi
   </article></div></div></section></main>
   <footer class="site-footer">
     <div class="container footer-main">
-      <div><a class="brand" href="/" aria-label="Loudcoder home"><svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M3 11v6M8.5 6v16M14 2v24M19.5 8v12M25 11v6"/></svg><span>loudcoder<span class="brand-dot">.</span></span></a><p>Good systems. Curious mind.</p></div>
+      <div><a class="brand" href="/" aria-label="Loudcoder home"><svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M3 11v6M8.5 6v16M14 2v24M19.5 8v12M25 11v6"/></svg><span>loudcoder<span class="brand-dot">.</span></span></a><p>Yiping Deng · AI & data infrastructure</p></div>
       <div class="footer-links"><a href="https://github.com/DengYiping" target="_blank" rel="noopener noreferrer">GitHub <svg class="icon " width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a><a href="https://www.linkedin.com/in/yipingdeng/" target="_blank" rel="noopener noreferrer">LinkedIn <svg class="icon " width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a><a href="mailto:yiping.deng.98@gmail.com">Email <svg class="icon " width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a></div>
     </div>
     <div class="container footer-bottom"><span>© 2026 Yiping Deng</span><span>Built with care. Based in Dublin.</span><a href="#main">Back to top ↑</a></div>

@@ -6,8 +6,8 @@
   "email": "yiping.deng.98@gmail.com",
   "github": "https://github.com/DengYiping",
   "linkedin": "https://www.linkedin.com/in/yipingdeng/",
-  "intro": "I build the data platforms behind AI at HubSpot — from distributed systems and vector search to GPU infrastructure and observability.",
-  "about": "My work sits where data infrastructure meets machine learning: the systems that collect, store, retrieve, and make sense of data at scale. At HubSpot, I’ve grown from an AI infrastructure engineer into a tech lead, building platforms and teams along the way.",
+  "intro": "At HubSpot, I scaled vector search to 7 billion vectors and cut Spark support work by 80% with automated job tuning.",
+  "about": "I started at HubSpot as an AI infrastructure intern. Today I lead work on the systems that help teams store, retrieve and understand their AI data.",
   "metrics": [
     { "value": "7B+", "label": "production ANN vectors", "detail": "RAG & semantic search" },
     { "value": "80%", "label": "less Spark support load", "detail": "AI-agent job auto-tuning" },
@@ -15,9 +15,9 @@
     { "value": "$90K → $5K", "label": "monthly storage cost", "detail": "HBase migration" }
   ],
   "focus": [
-    { "number": "01", "title": "Data platforms", "description": "Modernizing Spark infrastructure, helping build Apache Iceberg infrastructure, and making a $6–7M/year Spark fleet’s costs visible.", "tags": ["Apache Spark", "Apache Iceberg", "Data lineage"], "icon": "layers" },
-    { "number": "02", "title": "AI infrastructure", "description": "Scaling vector search to 7B+ production ANN vectors across 200+ indices, and building inference and feedback pipelines that ingest 2 TB/day.", "tags": ["Vector search", "RAG", "GPU infrastructure"], "icon": "nodes" },
-    { "number": "03", "title": "Observable systems", "description": "Building OpenTelemetry tracing and storage for all AI agents at HubSpot, and using AI agents to analyze data-entity lineage graphs.", "tags": ["OpenTelemetry", "AI observability", "LLMOps"], "icon": "signal" }
+    { "number": "01", "title": "Data platforms", "description": "I modernize Spark, help build our Apache Iceberg infrastructure and track costs across a $6–7 million annual Spark fleet.", "impact": "I introduced an AI agent that tunes Spark jobs automatically. That cut the team’s Spark support load by 80%.", "tags": ["Apache Spark", "Apache Iceberg", "Data lineage"], "icon": "layers" },
+    { "number": "02", "title": "AI infrastructure", "description": "I scaled vector search to over 7 billion vectors across 200+ indices for semantic search and retrieval-augmented generation.", "impact": "I built inference and feedback pipelines that ingest 2 TB a day. Moving their storage off HBase cut monthly costs from $90,000 to $5,000.", "tags": ["Vector search", "RAG", "GPU infrastructure"], "icon": "nodes" },
+    { "number": "03", "title": "Observable systems", "description": "I built the OpenTelemetry infrastructure that collects and stores traces from AI agents across HubSpot.", "impact": "I also use AI agents to analyze data lineage graphs. These graphs show which datasets feed a pipeline and what depends on its output.", "tags": ["OpenTelemetry", "AI observability", "LLMOps"], "icon": "signal" }
   ],
   "experience": [
     {

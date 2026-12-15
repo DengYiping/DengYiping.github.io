@@ -44,6 +44,7 @@ export function layout({ site, profile, title, description = site.description, p
   <link rel="alternate" type="application/rss+xml" title="Loudcoder writing" href="/feed.xml">
   <link rel="stylesheet" href="/assets/site.css">
   <script src="/assets/site.js" defer></script>
+  <script type="module" src="/assets/depth.js"></script>
 ${features === 'hilbert' ? '  <link rel="stylesheet" href="/assets/hilbert.css">\n  <script type="module" src="/assets/hilbert.js"></script>\n' : ''}${schema ? `  <script type="application/ld+json">${JSON.stringify(schema).replace(/</g, '\\u003c')}</script>` : ''}
 </head>
 <body>
@@ -51,11 +52,13 @@ ${features === 'hilbert' ? '  <link rel="stylesheet" href="/assets/hilbert.css">
   <header class="site-header">
     <div class="container header-inner">
       ${brand}
+      <button class="motion-switch" type="button" aria-label="3D motion" aria-pressed="true" hidden><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 2 22 7v10l-10 5-10-5V7ZM2 7l10 5 10-5M12 12v10"/></svg><span>3D on</span></button>
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open navigation">${icon('menu')}</button>
       <nav class="site-nav" id="site-nav" aria-label="Main navigation">
         <a href="/#work">Work</a>
         <a href="/#about">About</a>
         <a href="/blog/"${active === 'writing' ? ' aria-current="page"' : ''}>Writing</a>
+        <a href="/#contact">Contact</a>
         <a class="nav-cv" href="${site.cv}" download="Yiping_Deng_Resume.pdf">Download CV ${icon('download')}</a>
       </nav>
     </div>
@@ -63,7 +66,7 @@ ${features === 'hilbert' ? '  <link rel="stylesheet" href="/assets/hilbert.css">
   <main id="main">${content}</main>
   <footer class="site-footer">
     <div class="container footer-main">
-      <div>${brand}<p>Good systems. Curious mind.</p></div>
+      <div>${brand}<p>Yiping Deng · AI & data infrastructure</p></div>
       <div class="footer-links"><a href="${profile.github}" target="_blank" rel="noopener noreferrer">GitHub ${icon('arrow')}</a><a href="${profile.linkedin}" target="_blank" rel="noopener noreferrer">LinkedIn ${icon('arrow')}</a><a href="mailto:${profile.email}">Email ${icon('arrow')}</a></div>
     </div>
     <div class="container footer-bottom"><span>© ${new Date().getUTCFullYear()} ${escape(profile.name)}</span><span>Built with care. Based in Dublin.</span><a href="#main">Back to top ↑</a></div>
@@ -85,8 +88,8 @@ export function postCard(post) {
 
 function systemMap() {
   return `<div class="system-card">
-    <div class="system-card-header"><span class="eyebrow">A builder’s perspective</span><span class="system-card-index">Fig. 01</span></div>
-    <div class="system-card-title">Behind every intelligent app,<br>there’s a <em>good system.</em></div>
+    <div class="system-card-header"><span class="eyebrow">AI infrastructure</span><span class="system-card-index">Fig. 01</span></div>
+    <canvas class="stack" hidden tabindex="0" role="button" aria-label="3D AI infrastructure. Drag or use arrow keys to rotate. Press Enter to change layer spacing." aria-describedby="system-desc"></canvas>
     <svg class="system-map" viewBox="0 0 420 310" role="img" aria-labelledby="system-title system-desc">
       <title id="system-title">The building blocks of AI infrastructure</title><desc id="system-desc">AI applications connect to vector search, compute, and observability, built on a shared data platform.</desc>
       <defs><pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".7" fill="#739482" opacity=".35"/></pattern></defs>
@@ -98,18 +101,34 @@ function systemMap() {
       <g text-anchor="middle" fill="#eef3e6" font-family="monospace" font-size="12"><text x="70" y="188">Vector search</text><text x="210" y="188">Compute</text><text x="350" y="188">Observability</text></g>
       <rect x="107" y="261" width="206" height="38" rx="5" fill="#143323" stroke="#61806e"/><text x="210" y="285" text-anchor="middle" fill="#b7c8b6" font-family="monospace" font-size="12">Data platform</text>
     </svg>
-    <div class="system-card-footer"><span class="system-dot"></span><span>Data. Infrastructure. Intelligence.</span>${icon('code')}</div>
+    <div class="stack-tools" hidden>
+      <button type="button" data-spin aria-label="Rotate left">↶</button>
+      <button type="button" data-spin aria-label="Rotate right">↷</button>
+      <span>Drag to rotate</span>
+      <button type="button" data-spacing>Expand layers</button>
+    </div>
+    <script defer src="/assets/stack.js"></script>
   </div>`;
 }
 
 const experienceItem = job => `<article class="experience-item${job.current ? ' is-current' : ''}">
   <div class="experience-period"><span>${escape(job.start)} — ${escape(job.end)}</span>${job.current ? '<span class="current-badge">Current</span>' : ''}</div>
-  <div class="experience-content"><p class="company">${escape(job.company)} <span> / ${escape(job.location)}</span></p><h3>${escape(job.role)}</h3><ul>${job.bullets.map(bullet => `<li>${escape(bullet)}</li>`).join('')}</ul></div>
+  <div class="experience-content"><p class="company">${escape(job.company)} <span> / ${escape(job.location)}</span></p><h3>${escape(job.role)}</h3><ul>${job.bullets.map(bullet => `<li>${escape(bullet).replace(/\$[0-9]+K|[0-9]+(?:%|B\+| TB)/g, '<strong>$&</strong>')}</li>`).join('')}</ul></div>
 </article>`;
+
+function projectArt(repository) {
+  const designs = {
+    'learning-cuda': Array.from({length: 48}, (_, i) =>
+      `<rect x="${81+i%8*18}" y="${6+Math.floor(i/8)*18}" width="14" height="14" rx="2" fill="${i%9 < 2 ? '#d5f29b' : '#549883'}"/>`).join(''),
+    'codex-tool-mock': '<rect x="76" y="12" width="148" height="96" rx="8" fill="#152e27" stroke="#77ae97"/><path d="M92 26h6m5 0h6m5 0h6M92 52l9 7-9 7m19 0h32m-51 18h106" stroke="#d5f29b" stroke-width="4" fill="none"/>',
+    'parquet-cat': [0,1,2].map(i => `<g transform="translate(0 ${i*-22})"><path d="M78 80l72-27 72 27-72 27Z" fill="${['#387568','#76b392','#d5f29b'][i]}" stroke="#102f26"/><path d="M102 71l72 27m-48-36 72 27" stroke="#154d3b"/></g>`).join('')
+  };
+  return designs[repository] ? `<svg class="project-art" viewBox="0 0 300 120" aria-hidden="true">${designs[repository]}</svg>` : '';
+}
 
 const projectCard = project => `<article class="project-card" data-project="${escape(project.repository)}">
   <a class="project-card-link" href="${escape(project.url)}" target="_blank" rel="noopener noreferrer">
-    <div class="project-card-top"><span class="eyebrow">${escape(project.category)}</span>${icon('code')}</div>
+    ${projectArt(project.repository)}<div class="project-card-top"><span class="eyebrow">${escape(project.category)}</span>${icon('code')}</div>
     <h3>${escape(project.title)}</h3><p>${escape(project.description)}</p>${tags(project.tags)}
     <span class="project-card-footer">View on GitHub ${icon('arrow')}</span>
   </a>
@@ -121,42 +140,43 @@ export function home({ site, profile: p, posts, projects }) {
     <div class="hero-copy">
       <p class="hero-name">${escape(p.name)}</p>
       <p class="eyebrow hero-eyebrow"><span class="identity-mark" aria-hidden="true"></span>${escape(p.role)} · ${escape(p.company)}</p>
-      <h1 id="hero-title">Making AI work.<br><span>At scale.</span></h1>
+      <h1 id="hero-title">I build AI platforms<br><span>and lead teams.</span></h1>
       <p class="hero-intro">${escape(p.intro)}</p>
-      <div class="hero-actions"><a class="button button-dark" href="#work">Explore my work ${icon('down')}</a><a class="text-link" href="${site.cv}" download="Yiping_Deng_Resume.pdf">Download CV ${icon('download')}</a></div>
-      <div class="hero-caption"><span class="location-mark">✳</span><span>Based in Dublin, Ireland.<br><span>Building for the bigger picture.</span></span></div>
+      <div class="hero-actions"><a class="button button-dark" href="#work">See my impact ${icon('down')}</a><a class="text-link" href="#contact">Get in touch ${icon('arrow')}</a></div>
+      <div class="hero-caption"><span class="location-mark">✳</span><span>Dublin, Ireland · <a href="${site.cv}" download="Yiping_Deng_Resume.pdf">Download CV</a> · <a href="${p.linkedin}">LinkedIn</a></span></div>
     </div>
     ${systemMap()}
   </section>
   <section class="metrics container" aria-label="Selected career impact"><div class="metrics-label eyebrow">Selected impact</div><div class="metrics-grid">${p.metrics.map(metric => `<div class="metric"><strong>${escape(metric.value)}</strong><span>${escape(metric.label)}</span><small>${escape(metric.detail)}</small></div>`).join('')}</div></section>
   <section class="section container" id="work" aria-labelledby="work-title">
-    <div class="section-heading"><div><p class="eyebrow section-number">01 / What I build</p><h2 id="work-title">The foundations<br>behind the possibilities.</h2></div><p>Reliable platforms. Thoughtful abstractions.<br>Room for the next big idea.</p></div>
-    <div class="focus-grid">${p.focus.map(item => `<article class="focus-card"><div class="focus-card-top"><span>${item.number}</span>${icon(item.icon)}</div><h3>${escape(item.title)}</h3><p>${escape(item.description)}</p>${tags(item.tags)}</article>`).join('')}</div>
+    <div class="section-heading"><div><p class="eyebrow section-number">01 / What I build</p><h2 id="work-title">What I built at HubSpot.</h2></div><p>I grew my team to six people and helped launch two more teams focused on JupyterHub and vector databases.</p></div>
+    <div class="focus-grid">${p.focus.map(item => `<article class="focus-card"><div class="focus-card-top"><span>${item.number}</span>${icon(item.icon)}</div><h3>${escape(item.title)}</h3><p>${escape(item.description)}</p>${tags(item.tags)}<details class="impact-story"><summary>Inside the work</summary><p>${escape(item.impact)}</p></details></article>`).join('')}</div>
   </section>
   <section class="section container projects-section" id="projects" aria-labelledby="projects-title">
     <div class="section-heading"><div><p class="eyebrow section-number">Selected projects / GitHub</p><h2 id="projects-title">Built out of curiosity.</h2></div><a class="text-link" href="${escape(p.github)}?tab=repositories" target="_blank" rel="noopener noreferrer">All repositories ${icon('arrow')}</a></div>
     <p class="section-intro projects-intro">A few things I’ve built outside the day job — from GPU experiments and developer tools to useful little systems for everyday life.</p>
-    <div class="project-grid">${projects.map(projectCard).join('')}</div>
+    <div class="project-grid">${projects.slice(0,3).map(projectCard).join('')}</div>
+    <details class="more-projects"><summary>More projects</summary><div class="project-grid">${projects.slice(3).map(projectCard).join('')}</div></details>
   </section>
   <section class="section experience-section" aria-labelledby="experience-title"><div class="container">
-    <div class="section-heading"><div><p class="eyebrow section-number">02 / The journey</p><h2 id="experience-title">Built over time.</h2></div><a class="text-link" href="${site.cv}" download="Yiping_Deng_Resume.pdf">The full CV ${icon('download')}</a></div>
+    <div class="section-heading"><div><p class="eyebrow section-number">02 / The journey</p><h2 id="experience-title">From intern to tech lead.</h2></div><a class="text-link" href="${site.cv}" download="Yiping_Deng_Resume.pdf">The full CV ${icon('download')}</a></div>
     <div class="experience-list">${p.experience.slice(0, 4).map(experienceItem).join('')}<details class="earlier-experience"><summary>Earlier experience <span class="summary-meta">2018–2020</span><span class="summary-plus" aria-hidden="true">+</span></summary><div>${p.experience.slice(4).map(experienceItem).join('')}</div></details></div>
   </div></section>
   <section class="section container about-section" id="about" aria-labelledby="about-title">
-    <div class="about-copy"><p class="eyebrow section-number">03 / A little about me</p><h2 id="about-title">Curiosity is<br>the common thread.</h2><p>${escape(p.about)}</p><p>I’m also a contributor to open-source infrastructure and a co-author of research in formal theorem proving. From mathematical foundations to production systems, I like understanding how things work — and making them work better.</p><a class="text-link" href="${p.github}" target="_blank" rel="noopener noreferrer">Find me on GitHub ${icon('arrow')}</a></div>
+    <div class="about-copy"><p class="eyebrow section-number">03 / A little about me</p><h2 id="about-title">From formal proofs<br>to production AI.</h2><p>${escape(p.about)}</p><p>I’m also a contributor to open-source infrastructure and a co-author of research in formal theorem proving. From mathematical foundations to production systems, I like understanding how things work — and making them work better.</p><a class="text-link" href="${p.github}" target="_blank" rel="noopener noreferrer">Find me on GitHub ${icon('arrow')}</a></div>
     <div class="about-details"><article class="education-card"><span class="eyebrow">Education / ${education.years}</span><h3>${education.degree}</h3><p class="education-minor">${education.minor}</p><p class="education-school">${education.school}</p><p>${escape(education.description)}</p></article><div class="skill-groups">${p.skills.map(group => `<div class="skill-group"><h3>${escape(group.label)}</h3>${tags(group.items)}</div>`).join('')}</div></div>
   </section>
-  <section class="section container contributions" id="contributions" aria-labelledby="contributions-title"><div class="section-heading"><div><p class="eyebrow section-number">04 / Beyond the day job</p><h2 id="contributions-title">Shared with the community.</h2></div></div><div class="contribution-grid">
+  <section class="section container contributions" id="contributions" aria-labelledby="contributions-title"><div class="section-heading"><div><p class="eyebrow section-number">04 / Beyond the day job</p><h2 id="contributions-title">Open source & research.</h2></div></div><div class="contribution-grid">
     ${p.openSource.map(project => `<article class="contribution-card"><div class="contribution-top"><span class="eyebrow">Open source</span></div><h3>${escape(project.title)}</h3><span class="contribution-status">${escape(project.status)}</span><p>${escape(project.description)}</p><ul class="contribution-links" aria-label="${escape(project.title)} pull requests">${project.contributions.map(pr => `<li><a href="${escape(pr.url)}" target="_blank" rel="noopener noreferrer">${escape(pr.label)} ${icon('arrow')}</a></li>`).join('')}</ul></article>`).join('') }
     <a class="contribution-card" href="${p.publication.url}" target="_blank" rel="noopener noreferrer"><div class="contribution-top"><span class="eyebrow">Research / ${p.publication.date}</span>${icon('arrow')}</div><h3>${escape(p.publication.title)}</h3><p>${escape(p.publication.description)}</p><span class="card-link-label">Read the publication</span></a>
   </div></section>
   <section class="section writing-section" aria-labelledby="writing-title"><div class="container"><div class="section-heading"><div><p class="eyebrow section-number">05 / The notebook</p><h2 id="writing-title">Thinking out loud.</h2></div><a class="text-link" href="/blog/">All writing ${icon('right')}</a></div><p class="section-intro">Notes on code, computer science, and the ideas underneath. New thinking, alongside the archive.</p><div class="post-grid">${posts.slice(0, 3).map(postCard).join('')}</div></div></section>
-  <section class="contact-section container" id="contact" aria-labelledby="contact-title"><div><p class="eyebrow">Good things start with a conversation.</p><h2 id="contact-title">Let’s connect<span>.</span></h2><p>Talk systems, trade ideas, or just say hello.</p></div><a class="button button-dark" href="${escape(p.linkedin)}" target="_blank" rel="noopener noreferrer">Say hello ${icon('arrow')}</a><div class="contact-email"><a href="mailto:${p.email}">${p.email}</a><span>Dublin, Ireland</span></div></section>`;
+  <section class="contact-section container" id="contact" aria-labelledby="contact-title"><div><p class="eyebrow">Yiping Deng / Dublin, Ireland</p><h2 id="contact-title">Let’s connect<span>.</span></h2><p>Building an AI platform or growing an infrastructure team? Let’s talk.</p></div><a class="button button-dark" href="${escape(p.linkedin)}" target="_blank" rel="noopener noreferrer">Say hello ${icon('arrow')}</a><div class="contact-email"><a href="mailto:${p.email}">${p.email}</a><span>Dublin, Ireland</span></div></section>`;
 }
 
 export function archive({ posts }) {
   const categories = [...new Set(posts.map(post => post.category))];
-  return `<section class="page-hero container"><p class="eyebrow section-number">The notebook</p><h1>Thinking<br><span>out loud.</span></h1><p>Notes on code, computer science, and the ideas underneath. <br>A small archive of things I’ve learned along the way.</p><div class="page-hero-foot"><span>${posts.length} articles · Since 2018</span><a class="text-link" href="/feed.xml">RSS feed ${icon('arrow')}</a></div></section>
+  return `<section class="page-hero container"><p class="eyebrow section-number">Yiping Deng / Engineering notebook</p><h1>Thinking<br><span>out loud.</span></h1><p>Notes on code, computer science, and the ideas underneath. <br>A small archive of things I’ve learned along the way.</p><div class="page-hero-foot"><span>${posts.length} articles · Since 2018</span><a class="text-link" href="/feed.xml">RSS feed ${icon('arrow')}</a></div></section>
   <section class="archive-section container" aria-labelledby="archive-title"><div class="archive-tools"><h2 class="sr-only" id="archive-title">All articles</h2><div class="filters" role="group" aria-label="Filter articles by topic"><button class="filter-button" type="button" data-filter="all" aria-pressed="true">All writing</button>${categories.map(category => `<button class="filter-button" type="button" data-filter="${escape(category)}" aria-pressed="false">${escape(category)}</button>`).join('')}</div><label class="search-field">${icon('search')}<span class="sr-only">Search articles</span><input id="post-search" type="search" placeholder="Find an idea…" autocomplete="off"></label></div>
   <p class="archive-count" id="archive-count" role="status">${posts.length} articles</p><div class="post-grid archive-grid">${posts.map(postCard).join('')}<a class="notes-link" href="/algorithm.html" data-reference-card><span class="notes-icon">${icon('book')}</span><div><span class="eyebrow">Reference notebook</span><h3>Algorithms & data structures</h3><p>A longer reference notebook of algorithms, examples, and study notes.</p></div>${icon('arrow')}</a></div><div class="empty-state" id="empty-state" hidden><h3>No articles found.</h3><p>Try another search or explore all the writing.</p><button class="button button-dark" type="button" id="reset-filters">Show all articles ${icon('right')}</button></div></section>`;
 }
